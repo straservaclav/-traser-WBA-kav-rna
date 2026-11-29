@@ -57,4 +57,92 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isMenuOpen()) setMenu(false, { returnFocus: true });
   });
+
+  /* ===== 2) Slider nabídky ===== */
+  // Uživatelé s nastaveným „omezit pohyb“ dostanou posun bez animace
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollBehavior = reduceMotion ? "auto" : "smooth";
+
+  const track = document.getElementById("slider-track");
+  const cards = Array.from(track.children);
+  const dotsWrap = document.getElementById("slider-dots");
+
+  const step = () => Math.max(1, cards[1].offsetLeft - cards[0].offsetLeft); // šířka karty + mezera
+  const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+  const pageCount = () => Math.max(1, cards.length - perView() + 1);
+  const scrolledIndex = () => Math.min(Math.round(track.scrollLeft / step()), pageCount() - 1);
+  let index = 0; // cílová pozice (i během plynulého posunu)
+
+  function goTo(i) {
+    const count = pageCount();
+    index = (i + count) % count; // na konci skočí zpět na začátek
+    track.scrollTo({ left: index * step(), behavior: scrollBehavior });
+    updateDots();
+  }
+
+  // Tečka = tlačítko 24 px vysoké (dostatečná plocha pro prst), uvnitř malá značka
+  function renderDots() {
+    dotsWrap.innerHTML = "";
+    for (let i = 0; i < pageCount(); i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "flex h-6 min-w-[24px] items-center justify-center rounded-full px-1";
+      dot.setAttribute("aria-label", `Zobrazit položku ${i + 1}`);
+      dot.innerHTML = '<span class="block h-2 w-2 rounded-full bg-accent transition-all duration-300"></span>';
+      dot.addEventListener("click", () => goTo(i));
+      dotsWrap.appendChild(dot);
+    }
+    updateDots();
+  }
+
+  function updateDots() {
+    Array.from(dotsWrap.children).forEach((dot, i) => {
+      const isActive = i === index;
+      const mark = dot.firstElementChild;
+      mark.classList.toggle("bg-accent-dark", isActive);
+      mark.classList.toggle("w-6", isActive);
+      mark.classList.toggle("bg-accent", !isActive);
+      mark.classList.toggle("w-2", !isActive);
+      dot.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  }
+
+  document.getElementById("slider-prev").addEventListener("click", () => goTo(index - 1));
+  document.getElementById("slider-next").addEventListener("click", () => goTo(index + 1));
+
+  // po dojetí posunu (i ručním tažením / swipem) srovnáme pozici a tečky
+  let scrollTimer;
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      index = scrolledIndex();
+      updateDots();
+    }, 120);
+  });
+
+  let lastPages = 0;
+  function onResize() {
+    index = scrolledIndex();
+    if (pageCount() !== lastPages) {
+      lastPages = pageCount();
+      renderDots();
+    } else {
+      updateDots();
+    }
+  }
+  // Šířka karet se mění po načtení stylů Tailwindu i při změně velikosti okna,
+  // proto tečky přepočítáme pokaždé, když se karta změní (poprvé hned po vykreslení).
+  new ResizeObserver(onResize).observe(cards[0]);
+
+  /* ===== 3) Podrobnosti v kartách (rozbalení obsahu) ===== */
+  document.querySelectorAll("[data-detail]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const box = document.getElementById(button.getAttribute("aria-controls"));
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      button.textContent = isOpen ? "Podrobnosti" : "Skrýt";
+      box.classList.toggle("hidden", isOpen);
+      box.classList.toggle("flex", !isOpen);
+    });
+  });
 });
