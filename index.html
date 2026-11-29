@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="cs" class="motion-safe:scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kavárna Štraser – výběrová káva a domácí dezerty</title>
+    <meta
+      name="description"
+      content="Kavárna Štraser – výběrová káva, ruční filtr, čerstvé croissanty a domácí dezerty. Zastavte se na šálek."
+    />
+    <meta name="theme-color" content="#e5d9ca" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231f1610'/%3E%3Cpath d='M9 13h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4Z' fill='none' stroke='%23fdfaf6' stroke-width='2'/%3E%3Cpath d='M20 14h1.5a2 2 0 0 1 0 4H20' fill='none' stroke='%23fdfaf6' stroke-width='2'/%3E%3C/svg%3E"
+    />
+
+    <!-- Písma: Bricolage Grotesque (nadpisy, navigace, tlačítka), Plus Jakarta Sans (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS, hned za ním script.js (konfigurace barev a písem + interaktivita webu) -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="script.js"></script>
+  </head>
+
+  <body
+    class="bg-page pt-14 font-sans font-medium text-body antialiased selection:bg-accent selection:text-white [&_:is(a,button):focus-visible]:outline [&_:is(a,button):focus-visible]:outline-[3px] [&_:is(a,button):focus-visible]:outline-offset-2 [&_:is(a,button):focus-visible]:outline-accent"
+  >
+    <!-- Odkaz pro klávesnici a čtečky obrazovky -->
+    <a
+      href="#obsah"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-black focus:px-5 focus:py-2.5 focus:font-display focus:font-bold focus:text-white"
+    >
+      Přeskočit na obsah
+    </a>
+
+    <main id="obsah" tabindex="-1" class="focus:outline-none">
+    </main>
+  </body>
+</html>
