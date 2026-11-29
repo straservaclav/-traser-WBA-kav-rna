@@ -145,4 +145,31 @@ document.addEventListener("DOMContentLoaded", () => {
       box.classList.toggle("flex", !isOpen);
     });
   });
+
+  /* ===== 4) Odběr novinek =====
+     Pouze frontend: e–mail se jen zkontroluje a nikam se neodesílá. */
+  const form = document.getElementById("newsletter");
+  const email = document.getElementById("newsletter-email");
+  const message = document.getElementById("newsletter-msg");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const value = email.value.trim();
+    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+
+    email.setAttribute("aria-invalid", String(!isValid));
+    message.classList.add("font-semibold", "text-black");
+    message.classList.remove("text-muted");
+
+    if (!isValid) {
+      message.textContent = "Zadejte prosím platný e–mail, třeba jana@email.cz.";
+      email.focus();
+      return;
+    }
+
+    message.textContent = `Děkujeme! Novinky budeme posílat na ${value}.`;
+    form.reset();
+  });
+
+  email.addEventListener("input", () => email.removeAttribute("aria-invalid"));
 });
