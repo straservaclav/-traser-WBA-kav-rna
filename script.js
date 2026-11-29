@@ -32,4 +32,29 @@ tailwind.config = {
 
 /* Zbytek kódu pracuje s prvky stránky, proto běží až po jejím načtení. */
 document.addEventListener("DOMContentLoaded", () => {
+  /* ===== 1) Postranní menu (hamburger) ===== */
+  const hamburger = document.getElementById("hamburger");
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("backdrop");
+
+  const isMenuOpen = () => hamburger.getAttribute("aria-expanded") === "true";
+
+  function setMenu(open, { returnFocus = false } = {}) {
+    hamburger.setAttribute("aria-expanded", String(open));
+    hamburger.setAttribute("aria-label", open ? "Zavřít menu" : "Otevřít menu");
+    sidebar.classList.toggle("-translate-x-full", !open);
+    sidebar.inert = !open; // zavřené menu není dostupné klávesnicí ani čtečkou
+    backdrop.classList.toggle("opacity-0", !open);
+    backdrop.classList.toggle("pointer-events-none", !open);
+
+    if (open) sidebar.querySelector("a").focus(); // focus na první odkaz v menu
+    if (!open && returnFocus) hamburger.focus(); // po zavření zpět na tlačítko
+  }
+
+  hamburger.addEventListener("click", () => setMenu(!isMenuOpen()));
+  backdrop.addEventListener("click", () => setMenu(false, { returnFocus: true }));
+  sidebar.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isMenuOpen()) setMenu(false, { returnFocus: true });
+  });
 });

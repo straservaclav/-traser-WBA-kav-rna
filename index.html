@@ -38,6 +38,61 @@
       Přeskočit na obsah
     </a>
 
+    <!-- ================= HLAVIČKA ================= -->
+    <header class="fixed inset-x-0 top-0 z-50 grid h-14 grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-line bg-bar px-5 font-display">
+      <div class="flex items-center gap-3">
+        <button id="hamburger" type="button" class="group -m-2 rounded-lg p-2" aria-label="Otevřít menu" aria-controls="sidebar" aria-expanded="false">
+          <span class="flex h-[18px] w-[26px] flex-col justify-between" aria-hidden="true">
+            <span class="h-[3px] w-full rounded-sm bg-black transition duration-300 group-aria-expanded:translate-y-[7.5px] group-aria-expanded:rotate-45"></span>
+            <span class="h-[3px] w-full rounded-sm bg-black transition duration-300 group-aria-expanded:opacity-0"></span>
+            <span class="h-[3px] w-full rounded-sm bg-black transition duration-300 group-aria-expanded:-translate-y-[7.5px] group-aria-expanded:-rotate-45"></span>
+          </span>
+        </button>
+
+        <a href="#domu" class="whitespace-nowrap rounded-md px-1 py-2 text-[15px] font-semibold text-black transition-colors hover:text-accent-dark">Kavárna Štraser</a>
+      </div>
+
+      <nav class="hidden justify-self-center md:flex md:gap-6" aria-label="Hlavní navigace">
+        <a href="#nabidka" class="rounded-md px-1 py-2 text-[15px] font-semibold text-black transition-colors hover:text-accent-dark">Nabídka</a>
+        <a href="#o-nas" class="rounded-md px-1 py-2 text-[15px] font-semibold text-black transition-colors hover:text-accent-dark">O nás</a>
+        <a href="#galerie" class="rounded-md px-1 py-2 text-[15px] font-semibold text-black transition-colors hover:text-accent-dark">Galerie</a>
+        <a href="#kontakt" class="rounded-md px-1 py-2 text-[15px] font-semibold text-black transition-colors hover:text-accent-dark">Kontakt</a>
+      </nav>
+
+      <a
+        href="mailto:test@test.cz?subject=Rezervace%20stolu"
+        class="col-start-3 inline-flex items-center gap-2 justify-self-end whitespace-nowrap rounded-full bg-accent px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-accent-dark"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+        <span class="sr-only min-[400px]:not-sr-only">Rezervovat stůl</span>
+      </a>
+    </header>
+
+    <!-- ================= POSTRANNÍ MENU ================= -->
+    <div id="backdrop" class="pointer-events-none fixed inset-0 z-30 bg-black/30 opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+
+    <nav
+      id="sidebar"
+      class="fixed left-0 top-0 z-40 flex h-full w-64 -translate-x-full flex-col border-r border-line bg-side pt-14 font-display transition-transform duration-300"
+      aria-label="Postranní menu"
+      inert
+    >
+      <div class="flex flex-col py-3">
+        <a href="#domu" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">Domů</a>
+        <a href="#nabidka" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">Nabídka</a>
+        <a href="#o-nas" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">O nás</a>
+        <a href="#galerie" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">Galerie</a>
+        <a href="#kontakt" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">Kontakt</a>
+        <a href="#novinky" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">Novinky e–mailem</a>
+      </div>
+
+      <address class="mt-auto border-t border-black/10 px-5 py-6 font-sans text-sm not-italic leading-relaxed text-black/70">
+        <span class="block font-display text-base font-bold text-black">Kavárna Štraser</span>
+        Vinohradská 42, Praha 2<br />
+        <a href="mailto:test@test.cz" class="mt-2 inline-block font-semibold text-black underline decoration-black/30 underline-offset-4 hover:text-accent-dark">test@test.cz</a>
+      </address>
+    </nav>
+
     <main id="obsah" tabindex="-1" class="focus:outline-none">
     </main>
   </body>
