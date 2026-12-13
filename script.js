@@ -1,36 +1,7 @@
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        black: "#1f1610", // espresso – tmavé plochy, nadpisy, primární tlačítko
-        white: "#fdfaf6", // smetanová bílá – karty, text na tmavém pozadí
-        page: "#efe8df", // pozadí stránky
-        bar: "#e5d9ca", // hlavička
-        side: "#d7c6b2", // postranní menu
-        "side-hover": "#cab59f", // najetí v postranním menu
-        accent: "#8a6a50", // latte – karty nabídky, tlačítka, ikony, focus
-        "accent-dark": "#5a4232", // najetí na latte prvky
-        mid: "#6e5545", // malé nadpisky (eyebrow)
-        body: "#35281f", // běžný text
-        muted: "#6f6157", // popisky a doplňkový text
-        line: "#d9cbbb", // jemné rámečky
-      },
-      fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "Arial", "Helvetica", "sans-serif"],
-        display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', "Arial", "sans-serif"],
-      },
-      maxWidth: {
-        container: "1120px", // šířka obsahu
-      },
-      borderRadius: {
-        card: "25px", // karty a velké bloky
-        tile: "15px", // fotky v galerii
-      },
-    },
-  },
-};
+// Kavárna Štraser – JavaScript webu (pouze frontend, žádný backend)
+// Nastavení Tailwindu (barvy, písma, rozměry) je v souboru tailwind.config.js.
 
-/* Zbytek kódu pracuje s prvky stránky, proto běží až po jejím načtení. */
+/* Kód pracuje s prvky stránky, proto běží až po jejím načtení. */
 document.addEventListener("DOMContentLoaded", () => {
   /* ===== 1) Postranní menu (hamburger) ===== */
   const hamburger = document.getElementById("hamburger");
@@ -86,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 0; i < pageCount(); i++) {
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.className = "flex h-6 min-w-[24px] items-center justify-center rounded-full px-1";
+      dot.className = "flex h-6 min-w-6 items-center justify-center rounded-full px-1";
       dot.setAttribute("aria-label", `Zobrazit položku ${i + 1}`);
       dot.innerHTML = '<span class="block h-2 w-2 rounded-full bg-accent transition-all duration-300"></span>';
       dot.addEventListener("click", () => goTo(i));
