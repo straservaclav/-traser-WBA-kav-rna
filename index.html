@@ -29,72 +29,173 @@
   </head>
 
   <body
-    class="bg-page pt-14 font-sans font-medium text-body antialiased selection:bg-accent selection:text-white focus-odkazy:outline focus-odkazy:outline-3 focus-odkazy:outline-offset-2 focus-odkazy:outline-accent"
+    class="
+      pt-14
+      font-sans font-medium antialiased
+      bg-page text-body
+      selection:bg-accent selection:text-white focus-odkazy:outline focus-odkazy:outline-3
+      focus-odkazy:outline-offset-2 focus-odkazy:outline-accent
+    "
   >
+    <!--
+      STRUKTURA STRÁNKY
+      1. Hlavička (header)            – název, navigace, rezervace
+      2. Postranní menu (nav#sidebar) – odkazy na sekce, adresa
+      3. Obsah (main)
+         3.1 Úvod (#domu)
+         3.2 Nabídka – slider (#nabidka)
+         3.3 O nás (#o-nas)
+         3.4 Galerie (#galerie)
+         3.5 Kontakt (#kontakt)
+         3.6 Novinky – formulář (#novinky)
+      4. Patička (footer)
+      Barvy, písma a rozměry: tailwind.config.js · interaktivita: script.js
+    -->
+
     <!-- Odkaz pro klávesnici a čtečky obrazovky -->
     <a
       href="#obsah"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-60 focus:rounded-full focus:bg-black focus:px-5 focus:py-2.5 focus:font-display focus:font-bold focus:text-white"
+      class="
+        sr-only
+        focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-60 focus:rounded-full focus:bg-black
+        focus:px-5 focus:py-2.5 focus:font-display focus:font-bold focus:text-white
+      "
     >
       Přeskočit na obsah
     </a>
 
-    <!-- ================= HLAVIČKA ================= -->
+    <!-- ================= 1. HLAVIČKA ================= -->
     <header
-      class="fixed inset-x-0 top-0 z-50 grid h-14 grid-cols-hlavicka items-center gap-4 border-b border-line bg-bar px-5 font-display"
+      class="
+        fixed inset-x-0 top-0 z-50 grid grid-cols-hlavicka items-center gap-4
+        h-14
+        px-5
+        font-display
+        border-line bg-bar
+        border-b
+      "
     >
       <div class="flex items-center gap-3">
         <button
           id="hamburger"
           type="button"
-          class="group -m-2 rounded-lg p-2"
+          class="
+            group
+            -m-2 p-2
+            rounded-lg
+          "
           aria-label="Otevřít menu"
           aria-controls="sidebar"
           aria-expanded="false"
         >
-          <span class="flex h-4.5 w-6.5 flex-col justify-between" aria-hidden="true">
+          <span
+            class="
+              flex flex-col justify-between
+              h-4.5 w-6.5
+            "
+            aria-hidden="true"
+          >
             <span
-              class="h-0.75 w-full rounded-sm bg-black transition duration-300 group-aria-expanded:translate-y-1.875 group-aria-expanded:rotate-45"
+              class="
+                h-0.75 w-full
+                bg-black
+                rounded-sm
+                transition duration-300
+                group-aria-expanded:translate-y-1.875 group-aria-expanded:rotate-45
+              "
             ></span>
             <span
-              class="h-0.75 w-full rounded-sm bg-black transition duration-300 group-aria-expanded:opacity-0"
+              class="
+                h-0.75 w-full
+                bg-black
+                rounded-sm
+                transition duration-300
+                group-aria-expanded:opacity-0
+              "
             ></span>
             <span
-              class="h-0.75 w-full rounded-sm bg-black transition duration-300 group-aria-expanded:-translate-y-1.875 group-aria-expanded:-rotate-45"
+              class="
+                h-0.75 w-full
+                bg-black
+                rounded-sm
+                transition duration-300
+                group-aria-expanded:-translate-y-1.875 group-aria-expanded:-rotate-45
+              "
             ></span>
           </span>
         </button>
 
         <a
           href="#domu"
-          class="whitespace-nowrap rounded-md px-1 py-2 text-nav font-semibold text-black transition-colors hover:text-accent-dark"
+          class="
+            px-1 py-2
+            whitespace-nowrap text-nav font-semibold
+            text-black
+            rounded-md
+            transition-colors
+            hover:text-accent-dark
+          "
         >
           Kavárna Štraser
         </a>
       </div>
 
-      <nav class="hidden justify-self-center md:flex md:gap-6" aria-label="Hlavní navigace">
+      <nav
+        class="
+          hidden justify-self-center
+          md:flex md:gap-6
+        "
+        aria-label="Hlavní navigace"
+      >
         <a
           href="#nabidka"
-          class="rounded-md px-1 py-2 text-nav font-semibold text-black transition-colors hover:text-accent-dark"
+          class="
+            px-1 py-2
+            text-nav font-semibold
+            text-black
+            rounded-md
+            transition-colors
+            hover:text-accent-dark
+          "
         >
           Nabídka
         </a>
         <a
           href="#o-nas"
-          class="rounded-md px-1 py-2 text-nav font-semibold text-black transition-colors hover:text-accent-dark"
+          class="
+            px-1 py-2
+            text-nav font-semibold
+            text-black
+            rounded-md
+            transition-colors
+            hover:text-accent-dark
+          "
         >
           O nás
         </a>
         <a
           href="#galerie"
-          class="rounded-md px-1 py-2 text-nav font-semibold text-black transition-colors hover:text-accent-dark"
+          class="
+            px-1 py-2
+            text-nav font-semibold
+            text-black
+            rounded-md
+            transition-colors
+            hover:text-accent-dark
+          "
         >
           Galerie
         </a>
         <a
           href="#kontakt"
-          class="rounded-md px-1 py-2 text-nav font-semibold text-black transition-colors hover:text-accent-dark"
+          class="
+            px-1 py-2
+            text-nav font-semibold
+            text-black
+            rounded-md
+            transition-colors
+            hover:text-accent-dark
+          "
         >
           Kontakt
         </a>
@@ -102,7 +203,15 @@
 
       <a
         href="mailto:test@test.cz?subject=Rezervace%20stolu"
-        class="col-start-3 inline-flex items-center gap-2 justify-self-end whitespace-nowrap rounded-full bg-accent px-4 py-2 text-mini font-bold text-white transition-colors hover:bg-accent-dark"
+        class="
+          col-start-3 inline-flex items-center gap-2 justify-self-end
+          px-4 py-2
+          whitespace-nowrap text-mini font-bold
+          bg-accent text-white
+          rounded-full
+          transition-colors
+          hover:bg-accent-dark
+        "
       >
         <svg
           class="h-3.5 w-3.5"
@@ -117,126 +226,299 @@
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 7 9 6 9-6" />
         </svg>
-        <span class="sr-only xs:not-sr-only">Rezervovat stůl</span>
+        <span class="
+            sr-only
+            xs:not-sr-only
+          ">Rezervovat stůl</span>
       </a>
     </header>
 
-    <!-- ================= POSTRANNÍ MENU ================= -->
+    <!-- ================= 2. POSTRANNÍ MENU ================= -->
     <div
       id="backdrop"
-      class="pointer-events-none fixed inset-0 z-30 bg-black/30 opacity-0 transition-opacity duration-300"
+      class="
+        fixed inset-0 z-30
+        bg-black/30
+        opacity-0
+        pointer-events-none transition-opacity duration-300
+      "
       aria-hidden="true"
     ></div>
 
     <nav
       id="sidebar"
-      class="fixed left-0 top-0 z-40 flex h-full w-64 -translate-x-full flex-col border-r border-line bg-side pt-14 font-display transition-transform duration-300"
+      class="
+        fixed left-0 top-0 z-40 flex flex-col
+        h-full w-64
+        pt-14
+        font-display
+        border-line bg-side
+        border-r
+        -translate-x-full transition-transform duration-300
+      "
       aria-label="Postranní menu"
       inert
     >
-      <div class="flex flex-col py-3">
-        <a href="#domu" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">
+      <div class="
+          flex flex-col
+          py-3
+        ">
+        <a
+          href="#domu"
+          class="
+            px-5 py-3
+            text-base font-semibold
+            text-black
+            transition-colors
+            hover:bg-side-hover
+          "
+        >
           Domů
         </a>
-        <a href="#nabidka" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">
+        <a
+          href="#nabidka"
+          class="
+            px-5 py-3
+            text-base font-semibold
+            text-black
+            transition-colors
+            hover:bg-side-hover
+          "
+        >
           Nabídka
         </a>
-        <a href="#o-nas" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">
+        <a
+          href="#o-nas"
+          class="
+            px-5 py-3
+            text-base font-semibold
+            text-black
+            transition-colors
+            hover:bg-side-hover
+          "
+        >
           O nás
         </a>
-        <a href="#galerie" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">
+        <a
+          href="#galerie"
+          class="
+            px-5 py-3
+            text-base font-semibold
+            text-black
+            transition-colors
+            hover:bg-side-hover
+          "
+        >
           Galerie
         </a>
-        <a href="#kontakt" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">
+        <a
+          href="#kontakt"
+          class="
+            px-5 py-3
+            text-base font-semibold
+            text-black
+            transition-colors
+            hover:bg-side-hover
+          "
+        >
           Kontakt
         </a>
-        <a href="#novinky" class="px-5 py-3 text-base font-semibold text-black transition-colors hover:bg-side-hover">
+        <a
+          href="#novinky"
+          class="
+            px-5 py-3
+            text-base font-semibold
+            text-black
+            transition-colors
+            hover:bg-side-hover
+          "
+        >
           Novinky e–mailem
         </a>
       </div>
 
       <address
-        class="mt-auto border-t border-black/10 px-5 py-6 font-sans text-sm not-italic leading-relaxed text-black/70"
+        class="
+          mt-auto px-5 py-6
+          font-sans text-sm not-italic leading-relaxed
+          border-black/10 text-black/70
+          border-t
+        "
       >
-        <span class="block font-display text-base font-bold text-black">Kavárna Štraser</span>
+        <span class="
+            block
+            font-display text-base font-bold
+            text-black
+          ">Kavárna Štraser</span>
         Vinohradská 42, Praha 2
         <br />
         <a
           href="mailto:test@test.cz"
-          class="mt-2 inline-block font-semibold text-black underline decoration-black/30 underline-offset-4 hover:text-accent-dark"
+          class="
+            inline-block
+            mt-2
+            font-semibold underline underline-offset-4
+            text-black decoration-black/30
+            hover:text-accent-dark
+          "
         >
           test@test.cz
         </a>
       </address>
     </nav>
 
+    <!-- ================= 3. OBSAH ================= -->
     <main id="obsah" tabindex="-1" class="focus:outline-none">
-      <!-- ================= ÚVOD ================= -->
-      <section id="domu" class="scroll-mt-14 px-5 pb-24 pt-14 md:pt-20" aria-labelledby="domu-nadpis">
-        <div class="mx-auto grid max-w-container items-center gap-12 md:grid-cols-uvod">
-          <div class="text-center md:text-left">
+      <!-- ================= 3.1 ÚVOD ================= -->
+      <section
+        id="domu"
+        class="
+          scroll-mt-14 px-5 pb-24 pt-14
+          md:pt-20
+        "
+        aria-labelledby="domu-nadpis"
+      >
+        <div class="
+            grid items-center gap-12
+            max-w-container
+            mx-auto
+            md:grid-cols-uvod
+          ">
+          <div class="
+              text-center
+              md:text-left
+            ">
             <p
-              class="inline-flex rounded-full border border-line bg-white px-4 py-1.5 font-display text-xs font-bold uppercase tracking-eyebrow text-mid"
+              class="
+                inline-flex
+                px-4 py-1.5
+                font-display text-xs font-bold uppercase tracking-eyebrow
+                border-line bg-white text-mid
+                rounded-full border
+              "
             >
               Pražírna &amp; kavárna · Praha
             </p>
             <h1
               id="domu-nadpis"
-              class="mt-6 text-balance font-display text-hero font-extrabold leading-hero tracking-display text-black"
+              class="
+                mt-6
+                text-balance font-display text-hero font-extrabold leading-hero tracking-display
+                text-black
+              "
             >
               Kavárna
               <span class="text-accent">Štraser</span>
             </h1>
-            <p class="mx-auto mt-6 max-w-md text-lg leading-relaxed text-muted md:mx-0">
+            <p class="
+                max-w-md
+                mx-auto mt-6
+                text-lg leading-relaxed
+                text-muted
+                md:mx-0
+              ">
               Výběrová káva pražená v malých dávkách, ruční filtr a dezerty, které pečeme každé ráno.
             </p>
-            <div class="mt-9 flex flex-wrap justify-center gap-3 md:justify-start">
+            <div class="
+                flex flex-wrap justify-center gap-3
+                mt-9
+                md:justify-start
+              ">
               <a
                 href="#nabidka"
-                class="rounded-full bg-black px-7 py-3.5 font-display font-bold text-white shadow-tlacitko transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-dark"
+                class="
+                  px-7 py-3.5
+                  font-display font-bold
+                  bg-black text-white
+                  rounded-full shadow-tlacitko
+                  transition-all duration-200
+                  hover:-translate-y-0.5 hover:bg-accent-dark
+                "
               >
                 Prohlédnout nabídku
               </a>
               <a
                 href="#kontakt"
-                class="rounded-full border-2 border-black px-7 py-3 font-display font-bold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-black hover:text-white"
+                class="
+                  px-7 py-3
+                  font-display font-bold
+                  border-black text-black
+                  rounded-full border-2
+                  transition-all duration-200
+                  hover:-translate-y-0.5 hover:bg-black hover:text-white
+                "
               >
                 Kde nás najdete
               </a>
             </div>
           </div>
 
-          <figure class="relative mx-auto w-full max-w-md md:max-w-none">
+          <figure class="
+              relative
+              w-full max-w-md
+              mx-auto
+              md:max-w-none
+            ">
             <img
               src="images/uvod.jpg"
               alt="Dva hosté přiťukávají šálky kávy s latte art"
               width="1200"
               height="800"
-              class="aspect-foto w-full rounded-card object-cover shadow-foto md:aspect-portret"
+              class="
+                aspect-foto w-full
+                rounded-card shadow-foto
+                object-cover
+                md:aspect-portret
+              "
             />
             <figcaption
-              class="absolute -bottom-6 left-4 rounded-2xl bg-white px-5 py-4 text-left shadow-stitek md:-left-8"
+              class="
+                absolute -bottom-6 left-4
+                px-5 py-4
+                text-left
+                bg-white
+                rounded-2xl shadow-stitek
+                md:-left-8
+              "
             >
-              <span class="block font-display text-xl font-extrabold text-black">Čerstvě praženo</span>
+              <span class="
+                  block
+                  font-display text-xl font-extrabold
+                  text-black
+                ">Čerstvě praženo</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- ================= NABÍDKA (SLIDER) ================= -->
+      <!-- ================= 3.2 NABÍDKA (SLIDER) ================= -->
       <section
         id="nabidka"
         class="scroll-mt-20 px-5 pt-10"
         aria-labelledby="nabidka-nadpis"
         aria-roledescription="karusel"
       >
-        <div class="mx-auto max-w-container">
-          <div class="mb-6 flex items-end justify-between gap-4">
+        <div class="
+            max-w-container
+            mx-auto
+          ">
+          <div class="
+              flex items-end justify-between gap-4
+              mb-6
+            ">
             <div>
-              <p class="font-display text-xs font-bold uppercase tracking-eyebrow text-mid">Menu</p>
+              <p class="
+                  font-display text-xs font-bold uppercase tracking-eyebrow
+                  text-mid
+                ">Menu</p>
               <h2
                 id="nabidka-nadpis"
-                class="mt-2 font-display text-4xl font-extrabold tracking-tight text-black md:text-5xl"
+                class="
+                  mt-2
+                  font-display text-4xl font-extrabold tracking-tight
+                  text-black
+                  md:text-5xl
+                "
               >
                 Naše nabídka
               </h2>
@@ -245,7 +527,14 @@
               <button
                 id="slider-prev"
                 type="button"
-                class="grid h-11 w-11 place-items-center rounded-full border-2 border-black text-black transition-colors hover:bg-black hover:text-white"
+                class="
+                  grid place-items-center
+                  h-11 w-11
+                  border-black text-black
+                  rounded-full border-2
+                  transition-colors
+                  hover:bg-black hover:text-white
+                "
                 aria-label="Předchozí položka"
                 aria-controls="slider-track"
               >
@@ -265,7 +554,14 @@
               <button
                 id="slider-next"
                 type="button"
-                class="grid h-11 w-11 place-items-center rounded-full border-2 border-black text-black transition-colors hover:bg-black hover:text-white"
+                class="
+                  grid place-items-center
+                  h-11 w-11
+                  border-black text-black
+                  rounded-full border-2
+                  transition-colors
+                  hover:bg-black hover:text-white
+                "
                 aria-label="Další položka"
                 aria-controls="slider-track"
               >
@@ -285,39 +581,92 @@
             </div>
           </div>
 
-          <div class="relative overflow-hidden rounded-card">
+          <div class="
+              relative overflow-hidden
+              rounded-card
+            ">
             <div
               id="slider-track"
-              class="flex snap-x snap-mandatory gap-karta overflow-x-auto pb-12 motion-safe:scroll-smooth scrollbar-none"
+              class="
+                flex snap-x snap-mandatory gap-karta overflow-x-auto scrollbar-none
+                pb-12
+                motion-safe:scroll-smooth
+              "
             >
               <!-- Karta 1 -->
               <article
-                class="flex shrink-0 basis-full snap-start flex-col rounded-card bg-white slider-2:basis-slide-2 slider-3:basis-slide-3"
+                class="
+                  flex shrink-0 basis-full snap-start flex-col
+                  bg-white
+                  rounded-card
+                  slider-2:basis-slide-2 slider-3:basis-slide-3
+                "
               >
-                <div class="relative flex flex-col items-center py-karta">
+                <div class="
+                    relative flex flex-col items-center
+                    py-karta
+                  ">
                   <span
-                    class="absolute inset-0 rounded-card rounded-br-none bg-accent after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta after:bg-vyrez after:content-prazdny"
+                    class="
+                      absolute inset-0
+                      bg-accent
+                      rounded-card rounded-br-none
+                      after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta
+                      after:bg-vyrez after:content-prazdny
+                    "
                     aria-hidden="true"
                   ></span>
-                  <div class="relative h-foto w-foto rounded-full bg-white p-0.75">
+                  <div class="
+                      relative
+                      h-foto w-foto
+                      p-0.75
+                      bg-white
+                      rounded-full
+                    ">
                     <img
                       src="images/espresso.jpg"
                       alt="Espresso v bílém šálku na tmavém stole"
                       width="150"
                       height="150"
-                      class="h-full w-full rounded-full border-4 border-accent object-cover"
+                      class="
+                        h-full w-full
+                        border-accent
+                        rounded-full border-4
+                        object-cover
+                      "
                     />
                   </div>
                 </div>
-                <div class="relative flex flex-1 flex-col items-center px-6 pb-5 pt-3 text-center">
-                  <h3 class="font-display text-xl font-bold text-black">Espresso</h3>
-                  <p class="pt-2 text-sm leading-relaxed text-muted">
+                <div class="
+                    relative flex flex-1 flex-col items-center
+                    px-6 pb-5 pt-3
+                    text-center
+                  ">
+                  <h3 class="
+                      font-display text-xl font-bold
+                      text-black
+                    ">Espresso</h3>
+                  <p class="
+                      pt-2
+                      text-sm leading-relaxed
+                      text-muted
+                    ">
                     Dvojitý shot z aktuální výběrové kávy. Tóny hořké čokolády a třešní.
                   </p>
-                  <p class="mt-3 font-display text-lg font-extrabold text-black">59 Kč</p>
+                  <p class="
+                      mt-3
+                      font-display text-lg font-extrabold
+                      text-black
+                    ">59 Kč</p>
                   <p
                     id="detail-1"
-                    class="absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center rounded-2xl bg-page px-4 pb-14 text-sm leading-relaxed text-body"
+                    class="
+                      absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center
+                      px-4 pb-14
+                      text-sm leading-relaxed
+                      bg-page text-body
+                      rounded-2xl
+                    "
                   >
                     18 g kávy · 36 ml · bez mléka
                     <br />
@@ -328,7 +677,15 @@
                     data-detail
                     aria-controls="detail-1"
                     aria-expanded="false"
-                    class="relative z-10 mt-auto rounded-full bg-accent px-5 py-2 font-display text-nav font-semibold text-white transition hover:bg-accent-dark active:translate-y-px"
+                    class="
+                      relative z-10
+                      mt-auto px-5 py-2
+                      font-display text-nav font-semibold
+                      bg-accent text-white
+                      rounded-full
+                      transition
+                      hover:bg-accent-dark active:translate-y-px
+                    "
                   >
                     Podrobnosti
                   </button>
@@ -337,32 +694,78 @@
 
               <!-- Karta 2 -->
               <article
-                class="flex shrink-0 basis-full snap-start flex-col rounded-card bg-white slider-2:basis-slide-2 slider-3:basis-slide-3"
+                class="
+                  flex shrink-0 basis-full snap-start flex-col
+                  bg-white
+                  rounded-card
+                  slider-2:basis-slide-2 slider-3:basis-slide-3
+                "
               >
-                <div class="relative flex flex-col items-center py-karta">
+                <div class="
+                    relative flex flex-col items-center
+                    py-karta
+                  ">
                   <span
-                    class="absolute inset-0 rounded-card rounded-br-none bg-accent after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta after:bg-vyrez after:content-prazdny"
+                    class="
+                      absolute inset-0
+                      bg-accent
+                      rounded-card rounded-br-none
+                      after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta
+                      after:bg-vyrez after:content-prazdny
+                    "
                     aria-hidden="true"
                   ></span>
-                  <div class="relative h-foto w-foto rounded-full bg-white p-0.75">
+                  <div class="
+                      relative
+                      h-foto w-foto
+                      p-0.75
+                      bg-white
+                      rounded-full
+                    ">
                     <img
                       src="images/cappuccino.jpg"
                       alt="Dvě cappuccina s latte art"
                       width="150"
                       height="150"
-                      class="h-full w-full rounded-full border-4 border-accent object-cover"
+                      class="
+                        h-full w-full
+                        border-accent
+                        rounded-full border-4
+                        object-cover
+                      "
                     />
                   </div>
                 </div>
-                <div class="relative flex flex-1 flex-col items-center px-6 pb-5 pt-3 text-center">
-                  <h3 class="font-display text-xl font-bold text-black">Cappuccino</h3>
-                  <p class="pt-2 text-sm leading-relaxed text-muted">
+                <div class="
+                    relative flex flex-1 flex-col items-center
+                    px-6 pb-5 pt-3
+                    text-center
+                  ">
+                  <h3 class="
+                      font-display text-xl font-bold
+                      text-black
+                    ">Cappuccino</h3>
+                  <p class="
+                      pt-2
+                      text-sm leading-relaxed
+                      text-muted
+                    ">
                     Espresso s hedvábnou mléčnou pěnou a latte art od našich baristů.
                   </p>
-                  <p class="mt-3 font-display text-lg font-extrabold text-black">79 Kč</p>
+                  <p class="
+                      mt-3
+                      font-display text-lg font-extrabold
+                      text-black
+                    ">79 Kč</p>
                   <p
                     id="detail-2"
-                    class="absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center rounded-2xl bg-page px-4 pb-14 text-sm leading-relaxed text-body"
+                    class="
+                      absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center
+                      px-4 pb-14
+                      text-sm leading-relaxed
+                      bg-page text-body
+                      rounded-2xl
+                    "
                   >
                     180 ml · plnotučné mléko
                     <br />
@@ -373,7 +776,15 @@
                     data-detail
                     aria-controls="detail-2"
                     aria-expanded="false"
-                    class="relative z-10 mt-auto rounded-full bg-accent px-5 py-2 font-display text-nav font-semibold text-white transition hover:bg-accent-dark active:translate-y-px"
+                    class="
+                      relative z-10
+                      mt-auto px-5 py-2
+                      font-display text-nav font-semibold
+                      bg-accent text-white
+                      rounded-full
+                      transition
+                      hover:bg-accent-dark active:translate-y-px
+                    "
                   >
                     Podrobnosti
                   </button>
@@ -382,32 +793,78 @@
 
               <!-- Karta 3 -->
               <article
-                class="flex shrink-0 basis-full snap-start flex-col rounded-card bg-white slider-2:basis-slide-2 slider-3:basis-slide-3"
+                class="
+                  flex shrink-0 basis-full snap-start flex-col
+                  bg-white
+                  rounded-card
+                  slider-2:basis-slide-2 slider-3:basis-slide-3
+                "
               >
-                <div class="relative flex flex-col items-center py-karta">
+                <div class="
+                    relative flex flex-col items-center
+                    py-karta
+                  ">
                   <span
-                    class="absolute inset-0 rounded-card rounded-br-none bg-accent after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta after:bg-vyrez after:content-prazdny"
+                    class="
+                      absolute inset-0
+                      bg-accent
+                      rounded-card rounded-br-none
+                      after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta
+                      after:bg-vyrez after:content-prazdny
+                    "
                     aria-hidden="true"
                   ></span>
-                  <div class="relative h-foto w-foto rounded-full bg-white p-0.75">
+                  <div class="
+                      relative
+                      h-foto w-foto
+                      p-0.75
+                      bg-white
+                      rounded-full
+                    ">
                     <img
                       src="images/filtr.jpg"
                       alt="Příprava filtrované kávy z konvice"
                       width="150"
                       height="150"
-                      class="h-full w-full rounded-full border-4 border-accent object-cover"
+                      class="
+                        h-full w-full
+                        border-accent
+                        rounded-full border-4
+                        object-cover
+                      "
                     />
                   </div>
                 </div>
-                <div class="relative flex flex-1 flex-col items-center px-6 pb-5 pt-3 text-center">
-                  <h3 class="font-display text-xl font-bold text-black">Filtrovaná káva</h3>
-                  <p class="pt-2 text-sm leading-relaxed text-muted">
+                <div class="
+                    relative flex flex-1 flex-col items-center
+                    px-6 pb-5 pt-3
+                    text-center
+                  ">
+                  <h3 class="
+                      font-display text-xl font-bold
+                      text-black
+                    ">Filtrovaná káva</h3>
+                  <p class="
+                      pt-2
+                      text-sm leading-relaxed
+                      text-muted
+                    ">
                     Ručně překapávaná V60 z etiopské kávy. Čistá, květinová a lehká.
                   </p>
-                  <p class="mt-3 font-display text-lg font-extrabold text-black">89 Kč</p>
+                  <p class="
+                      mt-3
+                      font-display text-lg font-extrabold
+                      text-black
+                    ">89 Kč</p>
                   <p
                     id="detail-3"
-                    class="absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center rounded-2xl bg-page px-4 pb-14 text-sm leading-relaxed text-body"
+                    class="
+                      absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center
+                      px-4 pb-14
+                      text-sm leading-relaxed
+                      bg-page text-body
+                      rounded-2xl
+                    "
                   >
                     300 ml · příprava cca 4 minuty
                     <br />
@@ -418,7 +875,15 @@
                     data-detail
                     aria-controls="detail-3"
                     aria-expanded="false"
-                    class="relative z-10 mt-auto rounded-full bg-accent px-5 py-2 font-display text-nav font-semibold text-white transition hover:bg-accent-dark active:translate-y-px"
+                    class="
+                      relative z-10
+                      mt-auto px-5 py-2
+                      font-display text-nav font-semibold
+                      bg-accent text-white
+                      rounded-full
+                      transition
+                      hover:bg-accent-dark active:translate-y-px
+                    "
                   >
                     Podrobnosti
                   </button>
@@ -427,32 +892,78 @@
 
               <!-- Karta 4 -->
               <article
-                class="flex shrink-0 basis-full snap-start flex-col rounded-card bg-white slider-2:basis-slide-2 slider-3:basis-slide-3"
+                class="
+                  flex shrink-0 basis-full snap-start flex-col
+                  bg-white
+                  rounded-card
+                  slider-2:basis-slide-2 slider-3:basis-slide-3
+                "
               >
-                <div class="relative flex flex-col items-center py-karta">
+                <div class="
+                    relative flex flex-col items-center
+                    py-karta
+                  ">
                   <span
-                    class="absolute inset-0 rounded-card rounded-br-none bg-accent after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta after:bg-vyrez after:content-prazdny"
+                    class="
+                      absolute inset-0
+                      bg-accent
+                      rounded-card rounded-br-none
+                      after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta
+                      after:bg-vyrez after:content-prazdny
+                    "
                     aria-hidden="true"
                   ></span>
-                  <div class="relative h-foto w-foto rounded-full bg-white p-0.75">
+                  <div class="
+                      relative
+                      h-foto w-foto
+                      p-0.75
+                      bg-white
+                      rounded-full
+                    ">
                     <img
                       src="images/ledova-kava.jpg"
                       alt="Ledové latte ve sklenici"
                       width="150"
                       height="150"
-                      class="h-full w-full rounded-full border-4 border-accent object-cover"
+                      class="
+                        h-full w-full
+                        border-accent
+                        rounded-full border-4
+                        object-cover
+                      "
                     />
                   </div>
                 </div>
-                <div class="relative flex flex-1 flex-col items-center px-6 pb-5 pt-3 text-center">
-                  <h3 class="font-display text-xl font-bold text-black">Ledové latte</h3>
-                  <p class="pt-2 text-sm leading-relaxed text-muted">
+                <div class="
+                    relative flex flex-1 flex-col items-center
+                    px-6 pb-5 pt-3
+                    text-center
+                  ">
+                  <h3 class="
+                      font-display text-xl font-bold
+                      text-black
+                    ">Ledové latte</h3>
+                  <p class="
+                      pt-2
+                      text-sm leading-relaxed
+                      text-muted
+                    ">
                     Dvojité espresso, studené mléko a hodně ledu. Osvěžení na horké dny.
                   </p>
-                  <p class="mt-3 font-display text-lg font-extrabold text-black">85 Kč</p>
+                  <p class="
+                      mt-3
+                      font-display text-lg font-extrabold
+                      text-black
+                    ">85 Kč</p>
                   <p
                     id="detail-4"
-                    class="absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center rounded-2xl bg-page px-4 pb-14 text-sm leading-relaxed text-body"
+                    class="
+                      absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center
+                      px-4 pb-14
+                      text-sm leading-relaxed
+                      bg-page text-body
+                      rounded-2xl
+                    "
                   >
                     300 ml · s vanilkovým sirupem +15 Kč
                     <br />
@@ -463,7 +974,15 @@
                     data-detail
                     aria-controls="detail-4"
                     aria-expanded="false"
-                    class="relative z-10 mt-auto rounded-full bg-accent px-5 py-2 font-display text-nav font-semibold text-white transition hover:bg-accent-dark active:translate-y-px"
+                    class="
+                      relative z-10
+                      mt-auto px-5 py-2
+                      font-display text-nav font-semibold
+                      bg-accent text-white
+                      rounded-full
+                      transition
+                      hover:bg-accent-dark active:translate-y-px
+                    "
                   >
                     Podrobnosti
                   </button>
@@ -472,32 +991,78 @@
 
               <!-- Karta 5 -->
               <article
-                class="flex shrink-0 basis-full snap-start flex-col rounded-card bg-white slider-2:basis-slide-2 slider-3:basis-slide-3"
+                class="
+                  flex shrink-0 basis-full snap-start flex-col
+                  bg-white
+                  rounded-card
+                  slider-2:basis-slide-2 slider-3:basis-slide-3
+                "
               >
-                <div class="relative flex flex-col items-center py-karta">
+                <div class="
+                    relative flex flex-col items-center
+                    py-karta
+                  ">
                   <span
-                    class="absolute inset-0 rounded-card rounded-br-none bg-accent after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta after:bg-vyrez after:content-prazdny"
+                    class="
+                      absolute inset-0
+                      bg-accent
+                      rounded-card rounded-br-none
+                      after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta
+                      after:bg-vyrez after:content-prazdny
+                    "
                     aria-hidden="true"
                   ></span>
-                  <div class="relative h-foto w-foto rounded-full bg-white p-0.75">
+                  <div class="
+                      relative
+                      h-foto w-foto
+                      p-0.75
+                      bg-white
+                      rounded-full
+                    ">
                     <img
                       src="images/croissant.jpg"
                       alt="Čerstvé máslové croissanty"
                       width="150"
                       height="150"
-                      class="h-full w-full rounded-full border-4 border-accent object-cover"
+                      class="
+                        h-full w-full
+                        border-accent
+                        rounded-full border-4
+                        object-cover
+                      "
                     />
                   </div>
                 </div>
-                <div class="relative flex flex-1 flex-col items-center px-6 pb-5 pt-3 text-center">
-                  <h3 class="font-display text-xl font-bold text-black">Máslový croissant</h3>
-                  <p class="pt-2 text-sm leading-relaxed text-muted">
+                <div class="
+                    relative flex flex-1 flex-col items-center
+                    px-6 pb-5 pt-3
+                    text-center
+                  ">
+                  <h3 class="
+                      font-display text-xl font-bold
+                      text-black
+                    ">Máslový croissant</h3>
+                  <p class="
+                      pt-2
+                      text-sm leading-relaxed
+                      text-muted
+                    ">
                     Pečený každé ráno v naší kuchyni. Křupavý navrch, vláčný uvnitř.
                   </p>
-                  <p class="mt-3 font-display text-lg font-extrabold text-black">55 Kč</p>
+                  <p class="
+                      mt-3
+                      font-display text-lg font-extrabold
+                      text-black
+                    ">55 Kč</p>
                   <p
                     id="detail-5"
-                    class="absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center rounded-2xl bg-page px-4 pb-14 text-sm leading-relaxed text-body"
+                    class="
+                      absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center
+                      px-4 pb-14
+                      text-sm leading-relaxed
+                      bg-page text-body
+                      rounded-2xl
+                    "
                   >
                     Alergeny: 1, 3, 7
                     <br />
@@ -508,7 +1073,15 @@
                     data-detail
                     aria-controls="detail-5"
                     aria-expanded="false"
-                    class="relative z-10 mt-auto rounded-full bg-accent px-5 py-2 font-display text-nav font-semibold text-white transition hover:bg-accent-dark active:translate-y-px"
+                    class="
+                      relative z-10
+                      mt-auto px-5 py-2
+                      font-display text-nav font-semibold
+                      bg-accent text-white
+                      rounded-full
+                      transition
+                      hover:bg-accent-dark active:translate-y-px
+                    "
                   >
                     Podrobnosti
                   </button>
@@ -517,32 +1090,78 @@
 
               <!-- Karta 6 -->
               <article
-                class="flex shrink-0 basis-full snap-start flex-col rounded-card bg-white slider-2:basis-slide-2 slider-3:basis-slide-3"
+                class="
+                  flex shrink-0 basis-full snap-start flex-col
+                  bg-white
+                  rounded-card
+                  slider-2:basis-slide-2 slider-3:basis-slide-3
+                "
               >
-                <div class="relative flex flex-col items-center py-karta">
+                <div class="
+                    relative flex flex-col items-center
+                    py-karta
+                  ">
                   <span
-                    class="absolute inset-0 rounded-card rounded-br-none bg-accent after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta after:bg-vyrez after:content-prazdny"
+                    class="
+                      absolute inset-0
+                      bg-accent
+                      rounded-card rounded-br-none
+                      after:absolute after:-bottom-karta after:right-0 after:h-karta after:w-karta
+                      after:bg-vyrez after:content-prazdny
+                    "
                     aria-hidden="true"
                   ></span>
-                  <div class="relative h-foto w-foto rounded-full bg-white p-0.75">
+                  <div class="
+                      relative
+                      h-foto w-foto
+                      p-0.75
+                      bg-white
+                      rounded-full
+                    ">
                     <img
                       src="images/cheesecake.jpg"
                       alt="Borůvkový cheesecake na talíři"
                       width="150"
                       height="150"
-                      class="h-full w-full rounded-full border-4 border-accent object-cover"
+                      class="
+                        h-full w-full
+                        border-accent
+                        rounded-full border-4
+                        object-cover
+                      "
                     />
                   </div>
                 </div>
-                <div class="relative flex flex-1 flex-col items-center px-6 pb-5 pt-3 text-center">
-                  <h3 class="font-display text-xl font-bold text-black">Borůvkový cheesecake</h3>
-                  <p class="pt-2 text-sm leading-relaxed text-muted">
+                <div class="
+                    relative flex flex-1 flex-col items-center
+                    px-6 pb-5 pt-3
+                    text-center
+                  ">
+                  <h3 class="
+                      font-display text-xl font-bold
+                      text-black
+                    ">Borůvkový cheesecake</h3>
+                  <p class="
+                      pt-2
+                      text-sm leading-relaxed
+                      text-muted
+                    ">
                     Domácí recept se sušenkovým korpusem a čerstvými borůvkami.
                   </p>
-                  <p class="mt-3 font-display text-lg font-extrabold text-black">95 Kč</p>
+                  <p class="
+                      mt-3
+                      font-display text-lg font-extrabold
+                      text-black
+                    ">95 Kč</p>
                   <p
                     id="detail-6"
-                    class="absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center rounded-2xl bg-page px-4 pb-14 text-sm leading-relaxed text-body"
+                    class="
+                      absolute inset-x-4 bottom-3 top-2 hidden flex-col items-center justify-center
+                      px-4 pb-14
+                      text-sm leading-relaxed
+                      bg-page text-body
+                      rounded-2xl
+                    "
                   >
                     Alergeny: 1, 3, 7
                     <br />
@@ -553,7 +1172,15 @@
                     data-detail
                     aria-controls="detail-6"
                     aria-expanded="false"
-                    class="relative z-10 mt-auto rounded-full bg-accent px-5 py-2 font-display text-nav font-semibold text-white transition hover:bg-accent-dark active:translate-y-px"
+                    class="
+                      relative z-10
+                      mt-auto px-5 py-2
+                      font-display text-nav font-semibold
+                      bg-accent text-white
+                      rounded-full
+                      transition
+                      hover:bg-accent-dark active:translate-y-px
+                    "
                   >
                     Podrobnosti
                   </button>
@@ -562,191 +1189,399 @@
             </div>
 
             <!-- Tečky (vytváří script.js) -->
-            <div id="slider-dots" class="absolute inset-x-0 bottom-2 flex items-center justify-center"></div>
+            <div
+              id="slider-dots"
+              class="
+                absolute inset-x-0 bottom-2 flex items-center justify-center
+              "
+            ></div>
           </div>
         </div>
       </section>
 
-      <!-- ================= O NÁS ================= -->
+      <!-- ================= 3.3 O NÁS ================= -->
       <section id="o-nas" class="scroll-mt-20 px-5 pt-28" aria-labelledby="o-nas-nadpis">
-        <div class="mx-auto grid max-w-container gap-2.5 md:grid-cols-2">
-          <div class="overflow-hidden rounded-card">
+        <div class="
+            grid gap-2.5
+            max-w-container
+            mx-auto
+            md:grid-cols-2
+          ">
+          <div class="
+              overflow-hidden
+              rounded-card
+            ">
             <img
               src="images/interier.jpg"
               alt="Interiér kavárny s dřevěnými stoly"
               width="1200"
               height="800"
               loading="lazy"
-              class="h-full min-h-80 w-full object-cover"
+              class="
+                h-full min-h-80 w-full
+                object-cover
+              "
             />
           </div>
 
-          <div class="flex flex-col rounded-card bg-white p-8 md:p-12">
-            <p class="font-display text-xs font-bold uppercase tracking-eyebrow text-mid">O nás</p>
+          <div class="
+              flex flex-col
+              p-8
+              bg-white
+              rounded-card
+              md:p-12
+            ">
+            <p class="
+                font-display text-xs font-bold uppercase tracking-eyebrow
+                text-mid
+              ">O nás</p>
             <h2
               id="o-nas-nadpis"
-              class="mt-2 text-balance font-display text-4xl font-extrabold leading-nadpis tracking-tight text-black md:text-5xl"
+              class="
+                mt-2
+                text-balance font-display text-4xl font-extrabold leading-nadpis tracking-tight
+                text-black
+                md:text-5xl
+              "
             >
               Káva, u které se rádi zastavíte
             </h2>
-            <p class="mt-6 leading-relaxed text-muted">
+            <p class="
+                mt-6
+                leading-relaxed
+                text-muted
+              ">
               Kavárnu Štraser jsme otevřeli s jednoduchou myšlenkou: dobrá káva nemusí být složitá. Zrna vybíráme přímo
               od menších farem, pražíme je sami v malých dávkách a každý šálek připravujeme tak, jako bychom ho dělali
               pro sebe.
             </p>
-            <p class="mt-4 leading-relaxed text-muted">
+            <p class="
+                mt-4
+                leading-relaxed
+                text-muted
+              ">
               K tomu pečeme croissanty a dorty podle domácích receptů. Přijďte posedět, pracovat nebo si jen odnést kávu
               s sebou.
             </p>
 
-            <dl class="mt-auto grid grid-cols-3 gap-2.5 pt-10">
-              <div class="rounded-2xl bg-page p-4">
-                <dt class="text-xs text-muted">Fungujeme od</dt>
-                <dd class="mt-1 font-display text-2xl font-extrabold text-black">2019</dd>
+            <dl class="
+                grid grid-cols-3 gap-2.5
+                mt-auto pt-10
+              ">
+              <div class="
+                  p-4
+                  bg-page
+                  rounded-2xl
+                ">
+                <dt class="
+                    text-xs
+                    text-muted
+                  ">Fungujeme od</dt>
+                <dd class="
+                    mt-1
+                    font-display text-2xl font-extrabold
+                    text-black
+                  ">2019</dd>
               </div>
-              <div class="rounded-2xl bg-page p-4">
-                <dt class="text-xs text-muted">Druhů kávy</dt>
-                <dd class="mt-1 font-display text-2xl font-extrabold text-black">6</dd>
+              <div class="
+                  p-4
+                  bg-page
+                  rounded-2xl
+                ">
+                <dt class="
+                    text-xs
+                    text-muted
+                  ">Druhů kávy</dt>
+                <dd class="
+                    mt-1
+                    font-display text-2xl font-extrabold
+                    text-black
+                  ">6</dd>
               </div>
-              <div class="rounded-2xl bg-page p-4">
-                <dt class="text-xs text-muted">Pečeme denně</dt>
-                <dd class="mt-1 font-display text-2xl font-extrabold text-black">100 %</dd>
+              <div class="
+                  p-4
+                  bg-page
+                  rounded-2xl
+                ">
+                <dt class="
+                    text-xs
+                    text-muted
+                  ">Pečeme denně</dt>
+                <dd class="
+                    mt-1
+                    font-display text-2xl font-extrabold
+                    text-black
+                  ">100 %</dd>
               </div>
             </dl>
           </div>
         </div>
       </section>
 
-      <!-- ================= GALERIE ================= -->
+      <!-- ================= 3.4 GALERIE ================= -->
       <section id="galerie" class="scroll-mt-20 px-5 pt-28" aria-labelledby="galerie-nadpis">
-        <div class="mx-auto max-w-container">
+        <div class="
+            max-w-container
+            mx-auto
+          ">
           <div class="mb-6">
-            <p class="font-display text-xs font-bold uppercase tracking-eyebrow text-mid">Atmosféra</p>
+            <p class="
+                font-display text-xs font-bold uppercase tracking-eyebrow
+                text-mid
+              ">Atmosféra</p>
             <h2
               id="galerie-nadpis"
-              class="mt-2 font-display text-4xl font-extrabold tracking-tight text-black md:text-5xl"
+              class="
+                mt-2
+                font-display text-4xl font-extrabold tracking-tight
+                text-black
+                md:text-5xl
+              "
             >
               Galerie
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 gap-2.5 galerie:grid-cols-2 md:grid-cols-4">
-            <figure class="group relative overflow-hidden rounded-tile">
+          <div class="
+              grid grid-cols-1 gap-2.5
+              galerie:grid-cols-2 md:grid-cols-4
+            ">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/bar.jpg"
                 alt="Bar kavárny s mlýnky a kávovarem"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Náš bar
               </figcaption>
             </figure>
-            <figure class="group relative overflow-hidden rounded-tile">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/zrna.jpg"
                 alt="Čerstvě pražená kávová zrna"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Vlastní pražení
               </figcaption>
             </figure>
-            <figure class="group relative overflow-hidden rounded-tile">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/portafiltry.jpg"
                 alt="Páky kávovaru s mletou kávou a zrny"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Espresso bar
               </figcaption>
             </figure>
-            <figure class="group relative overflow-hidden rounded-tile">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/vecer.jpg"
                 alt="Večerní interiér kavárny se světelným nápisem"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Večer u nás
               </figcaption>
             </figure>
-            <figure class="group relative overflow-hidden rounded-tile">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/salky.jpg"
                 alt="Různé druhy kávy v šálcích při pohledu shora"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Degustace
               </figcaption>
             </figure>
-            <figure class="group relative overflow-hidden rounded-tile">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/priprava.jpg"
                 alt="Páka s mletou kávou na dřevěném prkénku"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Příprava
               </figcaption>
             </figure>
-            <figure class="group relative overflow-hidden rounded-tile">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/americano.jpg"
                 alt="Šálek černé kávy s crema na dřevěném stole"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Americano
               </figcaption>
             </figure>
-            <figure class="group relative overflow-hidden rounded-tile">
+            <figure class="
+                group relative overflow-hidden
+                rounded-tile
+              ">
               <img
                 src="images/zahrada.jpg"
                 alt="Kavárna plná zelených rostlin"
                 width="900"
                 height="600"
                 loading="lazy"
-                class="aspect-square w-full object-cover grayscale sepia-35 transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0"
+                class="
+                  aspect-square w-full
+                  object-cover grayscale sepia-35 transition duration-500
+                  group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0
+                "
               />
               <figcaption
-                class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-black opacity-0 transition duration-300 group-hover:opacity-100"
+                class="
+                  absolute bottom-3 left-3
+                  px-3 py-1
+                  font-display text-xs font-bold
+                  bg-white/90 text-black
+                  rounded-full opacity-0
+                  transition duration-300
+                  group-hover:opacity-100
+                "
               >
                 Zelený koutek
               </figcaption>
@@ -755,24 +1590,49 @@
         </div>
       </section>
 
-      <!-- ================= KONTAKT ================= -->
+      <!-- ================= 3.5 KONTAKT ================= -->
       <section id="kontakt" class="scroll-mt-20 px-5 pt-28" aria-labelledby="kontakt-nadpis">
-        <div class="mx-auto max-w-container">
+        <div class="
+            max-w-container
+            mx-auto
+          ">
           <div class="mb-6">
-            <p class="font-display text-xs font-bold uppercase tracking-eyebrow text-mid">Kontakt</p>
+            <p class="
+                font-display text-xs font-bold uppercase tracking-eyebrow
+                text-mid
+              ">Kontakt</p>
             <h2
               id="kontakt-nadpis"
-              class="mt-2 font-display text-4xl font-extrabold tracking-tight text-black md:text-5xl"
+              class="
+                mt-2
+                font-display text-4xl font-extrabold tracking-tight
+                text-black
+                md:text-5xl
+              "
             >
               Kde nás najdete
             </h2>
           </div>
 
-          <div class="grid gap-2.5 md:grid-cols-2">
+          <div class="
+              grid gap-2.5
+              md:grid-cols-2
+            ">
             <!-- Adresa -->
-            <article class="flex flex-col rounded-card bg-white p-8 md:p-9">
+            <article class="
+                flex flex-col
+                p-8
+                bg-white
+                rounded-card
+                md:p-9
+              ">
               <span
-                class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white"
+                class="
+                  flex items-center justify-center
+                  h-12 w-12
+                  bg-accent text-white
+                  rounded-full
+                "
                 aria-hidden="true"
               >
                 <svg
@@ -788,8 +1648,16 @@
                   <circle cx="12" cy="9.5" r="2.5" />
                 </svg>
               </span>
-              <h3 class="mt-5 font-display text-2xl font-bold text-black">Adresa</h3>
-              <address class="mt-3 text-sm not-italic leading-relaxed text-muted">
+              <h3 class="
+                  mt-5
+                  font-display text-2xl font-bold
+                  text-black
+                ">Adresa</h3>
+              <address class="
+                  mt-3
+                  text-sm not-italic leading-relaxed
+                  text-muted
+                ">
                 Vinohradská 42
                 <br />
                 120 00 Praha 2
@@ -800,7 +1668,15 @@
                 href="https://www.google.com/maps/search/?api=1&amp;query=Vinohradsk%C3%A1%2042%2C%20Praha%202"
                 target="_blank"
                 rel="noopener"
-                class="mt-auto inline-flex w-fit items-center gap-1 pt-6 font-display text-sm font-bold text-black underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent-dark"
+                class="
+                  inline-flex items-center gap-1
+                  w-fit
+                  mt-auto pt-6
+                  font-display text-sm font-bold underline decoration-2 underline-offset-4
+                  text-black decoration-accent
+                  transition-colors
+                  hover:text-accent-dark
+                "
               >
                 Otevřít v mapách
                 <span class="sr-only">(otevře se v novém okně)</span>
@@ -809,9 +1685,20 @@
             </article>
 
             <!-- Rezervace a kontakt -->
-            <article class="flex flex-col rounded-card bg-white p-8 md:p-9">
+            <article class="
+                flex flex-col
+                p-8
+                bg-white
+                rounded-card
+                md:p-9
+              ">
               <span
-                class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white"
+                class="
+                  flex items-center justify-center
+                  h-12 w-12
+                  bg-accent text-white
+                  rounded-full
+                "
                 aria-hidden="true"
               >
                 <svg
@@ -827,14 +1714,33 @@
                   <path d="m3 7 9 6 9-6" />
                 </svg>
               </span>
-              <h3 class="mt-5 font-display text-2xl font-bold text-black">Rezervace a kontakt</h3>
-              <p class="mt-3 text-sm leading-relaxed text-muted">
+              <h3 class="
+                  mt-5
+                  font-display text-2xl font-bold
+                  text-black
+                ">Rezervace a kontakt</h3>
+              <p class="
+                  mt-3
+                  text-sm leading-relaxed
+                  text-muted
+                ">
                 Rezervace stolů i objednávky dortů vyřizujeme e–mailem. Ozveme se vám co nejdříve.
               </p>
-              <address class="mt-auto pt-6 not-italic">
+              <address class="
+                  mt-auto pt-6
+                  not-italic
+                ">
                 <a
                   href="mailto:test@test.cz?subject=Rezervace%20stolu"
-                  class="inline-flex min-h-6 w-fit items-center gap-1 py-0.5 font-display text-sm font-bold text-black underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent-dark"
+                  class="
+                    inline-flex items-center gap-1
+                    min-h-6 w-fit
+                    py-0.5
+                    font-display text-sm font-bold underline decoration-2 underline-offset-4
+                    text-black decoration-accent
+                    transition-colors
+                    hover:text-accent-dark
+                  "
                 >
                   test@test.cz
                   <span aria-hidden="true">→</span>
@@ -845,10 +1751,15 @@
         </div>
       </section>
 
-      <!-- ================= VÝZVA + NOVINKY (formulář) ================= -->
+      <!-- ================= 3.6 NOVINKY (formulář) ================= -->
       <section
         id="novinky"
-        class="relative isolate mt-28 flex min-h-screen-90 scroll-mt-14 flex-col items-center justify-center overflow-hidden bg-black px-5 py-24"
+        class="
+          relative isolate flex flex-col items-center justify-center overflow-hidden
+          min-h-screen-90
+          mt-28 scroll-mt-14 px-5 py-24
+          bg-black
+        "
         aria-labelledby="novinky-nadpis"
       >
         <img
@@ -857,35 +1768,76 @@
           width="1920"
           height="1280"
           loading="lazy"
-          class="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
+          class="
+            absolute inset-0 -z-10
+            h-full w-full
+            opacity-25
+            object-cover
+          "
         />
         <div
-          class="absolute inset-0 -z-10 bg-gradient-to-b from-black/50 via-black/10 to-black/70"
+          class="
+            absolute inset-0 -z-10
+            bg-gradient-to-b from-black/50 via-black/10 to-black/70
+          "
           aria-hidden="true"
         ></div>
 
-        <div class="relative w-full max-w-3xl text-center">
-          <p class="font-display text-xs font-bold uppercase tracking-eyebrow text-white/80">Těšíme se na vás</p>
+        <div class="
+            relative
+            w-full max-w-3xl
+            text-center
+          ">
+          <p class="
+              font-display text-xs font-bold uppercase tracking-eyebrow
+              text-white/80
+            ">Těšíme se na vás</p>
           <h2
             id="novinky-nadpis"
-            class="mt-4 text-balance font-display text-cta font-extrabold leading-cta tracking-display text-white"
+            class="
+              mt-4
+              text-balance font-display text-cta font-extrabold leading-cta tracking-display
+              text-white
+            "
           >
             Zastavte se na kávu
           </h2>
-          <p class="mx-auto mt-6 max-w-lg text-lg text-white/80">
+          <p class="
+              max-w-lg
+              mx-auto mt-6
+              text-lg
+              text-white/80
+            ">
             Rezervujte si stůl e–mailem, nebo si nechte posílat novinky – nové kávy, sezónní dezerty a akce.
           </p>
 
-          <div class="mt-10 flex flex-wrap justify-center gap-3">
+          <div class="
+              flex flex-wrap justify-center gap-3
+              mt-10
+            ">
             <a
               href="mailto:test@test.cz?subject=Rezervace%20stolu"
-              class="rounded-full bg-white px-7 py-3.5 font-display font-bold text-black shadow-tlacitko-tmave transition-all duration-200 hover:-translate-y-0.5 hover:bg-line"
+              class="
+                px-7 py-3.5
+                font-display font-bold
+                bg-white text-black
+                rounded-full shadow-tlacitko-tmave
+                transition-all duration-200
+                hover:-translate-y-0.5 hover:bg-line
+              "
             >
               Rezervovat stůl
             </a>
             <a
               href="#kontakt"
-              class="rounded-full border-2 border-white/50 px-7 py-3 font-display font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
+              class="
+                px-7 py-3
+                font-display font-bold
+                border-white/50 text-white
+                rounded-full border-2
+                transition-all duration-200
+                hover:-translate-y-0.5 hover:border-white hover:bg-white/10
+              "
             >
               Kde nás najdete
             </a>
@@ -893,14 +1845,34 @@
 
           <form
             id="newsletter"
-            class="mx-auto mt-14 max-w-md rounded-card bg-white p-6 text-left shadow-formular"
+            class="
+              max-w-md
+              mx-auto mt-14 p-6
+              text-left
+              bg-white
+              rounded-card shadow-formular
+            "
             novalidate
           >
-            <label for="newsletter-email" class="block font-display text-base font-bold text-black">
+            <label
+              for="newsletter-email"
+              class="
+                block
+                font-display text-base font-bold
+                text-black
+              "
+            >
               Novinky e–mailem
             </label>
             <div
-              class="mt-3 flex items-center gap-1.5 rounded-full border-2 border-accent bg-white p-1.5 transition focus-within:border-accent-dark focus-within:ring-4 focus-within:ring-accent/25"
+              class="
+                flex items-center gap-1.5
+                mt-3 p-1.5
+                border-accent bg-white
+                rounded-full border-2
+                transition
+                focus-within:border-accent-dark focus-within:ring-4 focus-within:ring-accent/25
+              "
             >
               <input
                 id="newsletter-email"
@@ -910,33 +1882,108 @@
                 autocomplete="email"
                 placeholder="vas@email.cz"
                 aria-describedby="newsletter-msg"
-                class="w-full min-w-0 flex-1 bg-transparent px-4 py-2 text-nav font-semibold text-black placeholder:font-medium placeholder:text-muted focus:outline-none"
+                class="
+                  flex-1
+                  w-full min-w-0
+                  px-4 py-2
+                  text-nav font-semibold
+                  bg-transparent text-black
+                  placeholder:font-medium placeholder:text-muted focus:outline-none
+                "
                 required
               />
               <button
                 type="submit"
-                class="shrink-0 rounded-full bg-black px-5 py-2.5 font-display text-sm font-bold text-white transition-colors hover:bg-accent-dark"
+                class="
+                  shrink-0
+                  px-5 py-2.5
+                  font-display text-sm font-bold
+                  bg-black text-white
+                  rounded-full
+                  transition-colors
+                  hover:bg-accent-dark
+                "
               >
                 Odebírat
               </button>
             </div>
-            <p id="newsletter-msg" class="mt-3 px-1 text-sm text-muted empty:mt-0" aria-live="polite"></p>
+            <p
+              id="newsletter-msg"
+              class="
+                mt-3 px-1
+                text-sm
+                text-muted
+                empty:mt-0
+              "
+              aria-live="polite"
+            ></p>
           </form>
         </div>
       </section>
     </main>
 
-    <!-- ================= PATIČKA ================= -->
-    <footer class="border-t border-white/10 bg-black px-5 py-5 font-display">
-      <div class="mx-auto grid max-w-container items-center gap-4 text-center md:grid-cols-paticka md:text-left">
+    <!-- ================= 4. PATIČKA ================= -->
+    <footer class="
+        px-5 py-5
+        font-display
+        border-white/10 bg-black
+        border-t
+      ">
+      <div class="
+          grid items-center gap-4
+          max-w-container
+          mx-auto
+          text-center
+          md:grid-cols-paticka md:text-left
+        ">
         <nav
-          class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-nav font-semibold md:justify-start"
+          class="
+            flex flex-wrap justify-center gap-x-5 gap-y-1
+            text-nav font-semibold
+            md:justify-start
+          "
           aria-label="Odkazy v patičce"
         >
-          <a href="#nabidka" class="rounded-md py-1 text-white/80 transition-colors hover:text-white">Nabídka</a>
-          <a href="#o-nas" class="rounded-md py-1 text-white/80 transition-colors hover:text-white">O nás</a>
-          <a href="#galerie" class="rounded-md py-1 text-white/80 transition-colors hover:text-white">Galerie</a>
-          <a href="#kontakt" class="rounded-md py-1 text-white/80 transition-colors hover:text-white">Kontakt</a>
+          <a
+            href="#nabidka"
+            class="
+              py-1
+              text-white/80
+              rounded-md
+              transition-colors
+              hover:text-white
+            "
+          >Nabídka</a>
+          <a
+            href="#o-nas"
+            class="
+              py-1
+              text-white/80
+              rounded-md
+              transition-colors
+              hover:text-white
+            "
+          >O nás</a>
+          <a
+            href="#galerie"
+            class="
+              py-1
+              text-white/80
+              rounded-md
+              transition-colors
+              hover:text-white
+            "
+          >Galerie</a>
+          <a
+            href="#kontakt"
+            class="
+              py-1
+              text-white/80
+              rounded-md
+              transition-colors
+              hover:text-white
+            "
+          >Kontakt</a>
         </nav>
 
         <div class="flex justify-center gap-2">
@@ -944,7 +1991,13 @@
             href="https://www.google.com/maps/search/?api=1&amp;query=Vinohradsk%C3%A1%2042%2C%20Praha%202"
             target="_blank"
             rel="noopener"
-            class="rounded-full p-1.5 text-white/80 transition-colors hover:text-white"
+            class="
+              p-1.5
+              text-white/80
+              rounded-full
+              transition-colors
+              hover:text-white
+            "
             aria-label="Mapa (otevře se v novém okně)"
           >
             <svg
@@ -963,7 +2016,13 @@
           </a>
           <a
             href="mailto:test@test.cz"
-            class="rounded-full p-1.5 text-white/80 transition-colors hover:text-white"
+            class="
+              p-1.5
+              text-white/80
+              rounded-full
+              transition-colors
+              hover:text-white
+            "
             aria-label="Napsat e–mail"
           >
             <svg
@@ -982,7 +2041,13 @@
           </a>
           <a
             href="#domu"
-            class="rounded-full p-1.5 text-white/80 transition-colors hover:text-white"
+            class="
+              p-1.5
+              text-white/80
+              rounded-full
+              transition-colors
+              hover:text-white
+            "
             aria-label="Zpět nahoru"
           >
             <svg
@@ -1000,7 +2065,11 @@
           </a>
         </div>
 
-        <p class="text-sm font-semibold text-white/80 md:text-right">© Václav Štraser 2026</p>
+        <p class="
+            text-sm font-semibold
+            text-white/80
+            md:text-right
+          ">© Václav Štraser 2026</p>
       </div>
     </footer>
   </body>
